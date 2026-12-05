@@ -7,3 +7,7 @@ a
 # for test code
 temp.cpp
 in.txt
+etc/
+
+# AtCoder Library
+ac-library/
