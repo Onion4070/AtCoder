@@ -1,0 +1,24 @@
+{
+    "tasks": [
+        {
+            "type": "process",
+            "label": "Build C++",
+            "command": "/usr/bin/make",
+            "args": [
+                "build", 
+                "SRC=${relativeFile}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+        }
+    ],
+    "version": "2.0.0"
+}
