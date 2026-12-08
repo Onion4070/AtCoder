@@ -13,5 +13,5 @@ generate() {
     "$CXX" "${CXXFLAGS[@]}" "$@" -x c++-header "$HEADER" -o "$dir/stdc++.h.gch"
 }
 
-generate Debug   -O0 -g3
+generate Debug   -O0 -g
 generate Release -O2 -DNDEBUG

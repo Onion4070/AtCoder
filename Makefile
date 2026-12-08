@@ -4,7 +4,7 @@ CXXFLAGS := -std=gnu++23 -Wall
 BUILD_TYPE ?= Release
 
 ifeq ($(BUILD_TYPE),Debug)
-	CXXFLAGS += -O0 -g3
+	CXXFLAGS += -O0 -g
 else ifeq ($(BUILD_TYPE),Release)
 	CXXFLAGS += -O2 -DNDEBUG
 else 
