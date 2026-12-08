@@ -1,8 +1,17 @@
 CXX := g++
-CXXFLAGS := -std=gnu++23 -O2 -Wall -g
-# CXXFLAGS += -I$(CURDIR)/ac-library
+CXXFLAGS := -std=gnu++23 -Wall
 
-CACHE := cache
+BUILD_TYPE ?= Release
+
+ifeq ($(BUILD_TYPE),Debug)
+	CXXFLAGS += -O0 -g3
+else ifeq ($(BUILD_TYPE),Release)
+	CXXFLAGS += -O2 -DNDEBUG
+else 
+	$(error Unknown BUILD_TYPE: $(BUILD_TYPE))
+endif
+
+CACHE := cache/$(BUILD_TYPE)
 TARGET := a
 SRC ?= temp.cpp
 

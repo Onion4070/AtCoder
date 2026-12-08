@@ -2,22 +2,39 @@
     "tasks": [
         {
             "type": "process",
-            "label": "Build C++",
+            "label": "Build C++ (Release)",
             "command": "/usr/bin/make",
             "args": [
                 "build", 
-                "SRC=${relativeFile}"
+                "SRC=${relativeFile}", 
+                "BUILD_TYPE=Release"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": ["$gcc"],
             "group": {
                 "kind": "build",
                 "isDefault": true
+            }
+        },
+        {
+            "type": "process",
+            "label": "Build C++ (Debug)",
+            "command": "/usr/bin/make",
+            "args": [
+                "build",
+                "SRC=${relativeFile}",
+                "BUILD_TYPE=Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
             },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
         }
     ],
     "version": "2.0.0"
