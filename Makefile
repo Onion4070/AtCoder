@@ -11,7 +11,10 @@ else
 	$(error Unknown BUILD_TYPE: $(BUILD_TYPE))
 endif
 
-CACHE := cache/$(BUILD_TYPE)
+BUILD_DIR := build
+CACHE := $(BUILD_DIR)/cache/$(BUILD_TYPE)
+PCH_CACHE := $(BUILD_DIR)/pch/$(BUILD_TYPE)
+
 TARGET := a
 SRC ?= temp.cpp
 
@@ -25,9 +28,9 @@ build: $(BIN)
 
 $(CACHE)/%: %.cpp Makefile
 	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) -MMD -MP -MF $@.d $< -o $@
+	$(CXX) $(CXXFLAGS) -I$(PCH_CACHE) -Winvalid-pch -MMD -MP -MF $@.d $< -o $@
 
 -include $(BIN).d
 
 clean:
-	rm -rf $(CACHE) $(TARGET)
+	rm -rf $(BUILD_DIR)/cache $(TARGET)

@@ -1,5 +1,5 @@
 # Build artifacts
-cache/
+build/
 a
 
 # VSCode
@@ -9,9 +9,13 @@ a
 !.vscode/c_cpp_properties.json
 
 # for test code
-temp.cpp
-in.txt
-etc/
+workspace/
 
 # AtCoder Library
-ac-library/
+lib/
+
+# Precompiled Header
+pch/
+
+# generate snippet
+scripts/snippet
