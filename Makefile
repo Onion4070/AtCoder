@@ -1,10 +1,10 @@
 CXX := g++
-CXXFLAGS := -std=gnu++23 -Wall
+CXXFLAGS := -std=gnu++23 -Wall -Wextra
 
 BUILD_TYPE ?= Release
 
 ifeq ($(BUILD_TYPE),Debug)
-	CXXFLAGS += -O0 -g
+	CXXFLAGS += -O0 -g -D_GLIBCXX_ASSERTIONS -fsanitize=address,undefined -fno-sanitize-recover=all
 else ifeq ($(BUILD_TYPE),Release)
 	CXXFLAGS += -O2 -DNDEBUG
 else 

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 CXX="${CXX:-g++}"
-CXXFLAGS=(-std=gnu++23 -Wall)
+CXXFLAGS=(-std=gnu++23 -Wall -Wextra)
 HEADER="/usr/include/$("$CXX" -dumpmachine)/c++/$("$CXX" -dumpversion)/bits/stdc++.h"
 
 generate() {
@@ -13,5 +13,5 @@ generate() {
     "$CXX" "${CXXFLAGS[@]}" "$@" -x c++-header "$HEADER" -o "$dir/stdc++.h.gch"
 }
 
-generate Debug   -O0 -g
+generate Debug   -O0 -g -O0 -g -D_GLIBCXX_ASSERTIONS -fsanitize=address,undefined -fno-sanitize-recover=all
 generate Release -O2 -DNDEBUG
