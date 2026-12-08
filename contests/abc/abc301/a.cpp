@@ -1,3 +1,5 @@
+// https://atcoder.jp/contests/abc301/tasks/abc301_a
+
 #include <bits/stdc++.h>
 using namespace std;
 #define endl "\n"

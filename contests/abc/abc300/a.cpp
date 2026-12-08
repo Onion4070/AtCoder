@@ -1,3 +1,5 @@
+// https://atcoder.jp/contests/abc300/tasks/abc300_a
+
 #include <bits/stdc++.h>
 using namespace std;
 template<typename T>
