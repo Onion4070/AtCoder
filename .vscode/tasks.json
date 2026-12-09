@@ -35,6 +35,29 @@
                 "kind": "build",
                 "isDefault": false
             }
+        },
+        {
+            "type": "process",
+            "label": "Run C++ (Release)",
+            "command": "/usr/bin/make",
+            "args": [
+                "--no-print-directory",
+                "run",
+                "SRC=${relativeFile}",
+                "BUILD_TYPE=Release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": false,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated",
+                "showReuseMessage": false,
+                "clear": true
+            }
         }
     ],
     "version": "2.0.0"

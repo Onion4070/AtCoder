@@ -20,7 +20,7 @@ SRC ?= temp.cpp
 
 BIN := $(CACHE)/$(basename $(SRC))
 
-.PHONY: build clean
+.PHONY: build clean run
 .DELETE_ON_ERROR:
 
 build: $(BIN)
@@ -31,6 +31,9 @@ $(CACHE)/%: %.cpp Makefile
 	$(CXX) $(CXXFLAGS) -I$(PCH_CACHE) -Winvalid-pch -MMD -MP -MF $@.d $< -o $@
 
 -include $(BIN).d
+
+run: build
+	@./$(TARGET)
 
 clean:
 	rm -rf $(BUILD_DIR)/cache $(TARGET)

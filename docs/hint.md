@@ -2,10 +2,41 @@
 ## ショートカット
 ||ビルド|実行|デバッグ|
 |:---|:---:|:---:|:---:|
-|Ctrl+Shift+B|〇|✕|✕|
-|F5|〇|〇|〇|
-|Ctrl+F5|〇|〇|✕|
+|Ctrl+Shift+B (Release)|〇|✕|✕|
+|F5 (Debug)|〇|〇|〇|
+|Ctrl+F5 (Release)|〇|〇|✕|
 |./a|✕|〇|✕|
+
+※`Ctrl+F5`は本来Debugビルドが走ります．`keybindings.json`を以下のように設定することで
+Releaseビルドとして実行し，`launch.json`を経由せずに高速にビルドします．
+```json
+[
+    {
+        "key": "f5",
+        "command": "workbench.action.debug.start",
+        "when": "editorLangId == cpp && !inDebugMode"
+    },
+    {
+        "key": "f5",
+        "command": "debug.startFromConfig",
+        "args": {
+            "name": "Python Debug",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        "when": "editorLangId == python && !inDebugMode"
+    },
+    {
+        "key": "ctrl+f5",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Run C++ (Release)",
+        "when": "editorLangId == cpp && !inDebugMode"
+    }
+]
+```
 
 ## ターミナル
 ```bash
@@ -39,3 +70,10 @@ source ~/.bashrc
 # ACLを単一のファイルに組み込む
 python ac-library/expander.py main.cpp
 # combined.cppが生成される
+```
+
+## スクリプト
+```bash
+# プリコンパイルヘッダを build/pch に生成
+./scripts/generate_pch.sh
+```
