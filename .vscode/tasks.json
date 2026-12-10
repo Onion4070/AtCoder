@@ -1,28 +1,12 @@
 {
+    "version": "2.0.0",
     "tasks": [
         {
-            "type": "process",
-            "label": "Build C++ (Release)",
-            "command": "/usr/bin/make",
-            "args": [
-                "build", 
-                "SRC=${relativeFile}", 
-                "BUILD_TYPE=Release"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": ["$gcc"],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            }
-        },
-        {
-            "type": "process",
             "label": "Build C++ (Debug)",
-            "command": "/usr/bin/make",
+            "type": "process",
+            "command": "/bin/bash",
             "args": [
+                "${workspaceFolder}/scripts/build.sh",
                 "build",
                 "SRC=${relativeFile}",
                 "BUILD_TYPE=Debug"
@@ -31,18 +15,23 @@
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": ["$gcc"],
-            "group": {
-                "kind": "build",
-                "isDefault": false
-            }
+            "presentation": {
+                "echo": false,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            },
+            "group": "build"
         },
         {
+            "label": "Build C++ (Release)",
             "type": "process",
-            "label": "Run C++ (Release)",
-            "command": "/usr/bin/make",
+            "command": "/bin/bash",
             "args": [
-                "--no-print-directory",
-                "run",
+                "${workspaceFolder}/scripts/build.sh",
+                "build",
                 "SRC=${relativeFile}",
                 "BUILD_TYPE=Release"
             ],
@@ -53,12 +42,42 @@
             "presentation": {
                 "echo": false,
                 "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run C++ (Release)",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "${workspaceFolder}/scripts/build.sh",
+                "run",
+                "SRC=${relativeFile}",
+                "BUILD_TYPE=Release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "runOptions": {
+                "instanceLimit": 1
+            },
+            "presentation": {
+                "echo": false,
+                "reveal": "always",
                 "focus": true,
                 "panel": "dedicated",
                 "showReuseMessage": false,
-                "clear": true
+                "clear": true,
+                "close": false
             }
         }
-    ],
-    "version": "2.0.0"
+    ]
 }

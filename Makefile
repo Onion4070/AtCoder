@@ -16,7 +16,7 @@ CACHE := $(BUILD_DIR)/cache/$(BUILD_TYPE)
 PCH_CACHE := $(BUILD_DIR)/pch/$(BUILD_TYPE)
 
 TARGET := a
-SRC ?= temp.cpp
+SRC ?= main.cpp
 
 BIN := $(CACHE)/$(basename $(SRC))
 

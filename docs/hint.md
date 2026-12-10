@@ -11,11 +11,26 @@
 Releaseビルドとして実行し，`launch.json`を経由せずに高速にビルドします．
 ```json
 [
+    // "Ctrl+F5でリリースビルドで実行
+    {
+        "key": "ctrl+f5",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Run C++ (Release)",
+        "when": "editorLangId == cpp && !inDebugMode"
+    }
+]
+```
+
+拡張子に応じて実行を変更する`keybindings.json`
+```json
+[
+    // C++
     {
         "key": "f5",
         "command": "workbench.action.debug.start",
         "when": "editorLangId == cpp && !inDebugMode"
     },
+    // Python
     {
         "key": "f5",
         "command": "debug.startFromConfig",
@@ -28,12 +43,6 @@ Releaseビルドとして実行し，`launch.json`を経由せずに高速にビ
             "cwd": "${workspaceFolder}"
         },
         "when": "editorLangId == python && !inDebugMode"
-    },
-    {
-        "key": "ctrl+f5",
-        "command": "workbench.action.tasks.runTask",
-        "args": "Run C++ (Release)",
-        "when": "editorLangId == cpp && !inDebugMode"
     }
 ]
 ```
@@ -46,7 +55,7 @@ make SRC=abc300/b.cpp
 # 実行
 ./a
 
-# temp.cppをビルド
+# main.cppをビルド
 make
 
 # キャッシュ・実行ファイルを削除
