@@ -33,7 +33,7 @@ signed main() {
     visited[0][0]=1;
 
     while (q.size()) {
-        const auto&[i,j,step]=q.front();
+        const auto[i,j,step]=q.front();
         q.pop();
         if (i==h-1&&j==w-1) {
             yesno(1);
