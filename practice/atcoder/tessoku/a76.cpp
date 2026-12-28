@@ -15,34 +15,23 @@ void print(const Head &head,const Tail &... tail){cout<<head;((cout<<' '<<tail),
 
 using mint=atcoder::modint1000000007;
 
-struct S {
-    mint sum;
-    int len;
-};
-
-S op(S a,S b) {
-    return {
-        a.sum+b.sum,
-        a.len+b.len
-    };
+mint op(mint a,mint b) {
+    return min(a.val(),b.val());
 }
 
-S e() {
-    return {0,0};
+mint e() {
+    return (int)1e9+7;
 }
 
-S mapping(int f,S a) {
-    return {
-        a.sum+f*a.len,
-        a.len
-    };
+mint mapping(mint f,mint a) {
+    return a+f;
 }
 
-int composition(int f,int g) {
+mint composition(mint f,mint g) {
     return f+g;
 }
 
-int id() {
+mint id() {
     return 0;
 }
 
@@ -56,9 +45,9 @@ signed main() {
     x.back()=w;
     rep1(i,n)cin>>x[i];
 
-    vector<S>init(n+2,{0,1});
-    init[0].sum=1;
-    atcoder::lazy_segtree<S,op,e,int,mapping,composition,id> seg(init);
+    vector<mint>init(n+2,0);
+    init[0]=1;
+    atcoder::lazy_segtree<mint,op,e,mint,mapping,composition,id> seg(init);
 
     rep(i,n+1) {
         int l,r;
@@ -68,8 +57,8 @@ signed main() {
         else l=itl-x.begin();
         if (itr==x.end()) r=n+2;
         else r=itr-x.begin();
-        int way=seg.get(i).sum.val();
+        int way=seg.get(i).val();
         seg.apply(l,r,way);
     }
-    print(seg.get(n+1).sum.val());
+    print(seg.get(n+1).val());
 }
