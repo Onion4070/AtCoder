@@ -25,7 +25,7 @@ signed main() {
         if (t==2) {
             if (sorted.size()) {
                 print(*sorted.begin());
-                sorted.erase(sorted.find(*sorted.begin()));
+                sorted.erase(sorted.begin());
             } 
             else {
                 print(pending.front());
